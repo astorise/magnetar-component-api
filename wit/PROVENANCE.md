@@ -28,7 +28,8 @@ Versions 1.0.0 and 1.1.0 are not here: the Runtime serves 1.2.0 and later.
 | 1.14.0 | 2026-11-25 | [`a6bcedd`](https://github.com/astorise/Magnetar/commit/a6bcedda134b65ce1580082093f9bace06578eb8) | Run Qwen4-Exp's blocks on the CPU Providers and against Transformers (model-config 1.14.0) (#234) |
 | 1.15.0 | 2026-11-27 | [`daec9e2`](https://github.com/astorise/Magnetar/commit/daec9e204401f96f05db5e8e96fe1481a528dd0a) | Ordered Mamba-2 hybrid decoder configuration, proposed in Magnetar #252. |
 | 1.16.0 | 2026-11-27 | [Magnetar #252](https://github.com/astorise/Magnetar/pull/252) | Runtime-bound copy-based KV history inputs and complete-history outputs. |
-| 1.17.0 | 2026-12-02 | Defined in this repository | Copy-based finite-window KV histories; Runtime implementation remains pending. |
+| 1.17.0 | 2026-12-02 | [Magnetar #272](https://github.com/astorise/Magnetar/pull/272) | Copy-based finite-window KV histories. |
+| 1.18.0 | 2026-12-02 | Defined in this repository | Geodesic Mamba-3/differential-attention hybrid configuration; Runtime implementation remains pending. |
 
 From this repository on, a version is added here first; `SHA256SUMS` records
 its checksum and the files of a recorded version are never edited.
