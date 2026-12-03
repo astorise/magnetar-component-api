@@ -14,7 +14,7 @@ rust-version = "1.98"
 exclude = ["/.github"]
 
 [dependencies]
-wit-bindgen = { version = "0.63", optional = true }
+wit-bindgen = { version = "0.64", optional = true }
 
 [features]
 # Each feature generates the guest bindings of one contract version, in the
