@@ -44,4 +44,4 @@ features = ["v1_17"]
 
 [dev-dependencies]
 sha2 = "0.11"
-wit-parser = "0.263"
+wit-parser = "0.264"
