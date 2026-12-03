@@ -37,11 +37,13 @@ v1_14 = ["dep:wit-bindgen"]
 v1_15 = ["dep:wit-bindgen"]
 v1_16 = ["dep:wit-bindgen"]
 v1_17 = ["dep:wit-bindgen"]
+v1_18 = ["dep:wit-bindgen"]
+v1_19 = ["dep:wit-bindgen"]
 # END versions
 
 [package.metadata.docs.rs]
-features = ["v1_17"]
+features = ["v1_18"]
 
 [dev-dependencies]
 sha2 = "0.11"
-wit-parser = "0.263"
+wit-parser = "0.264"

@@ -1,0 +1,2 @@
+# Released contracts are checked by byte-for-byte SHA-256 on every platform.
+wit/*/*.wit text eol=lf
