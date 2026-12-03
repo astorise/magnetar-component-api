@@ -14,7 +14,7 @@ rust-version = "1.98"
 exclude = ["/.github"]
 
 [dependencies]
-wit-bindgen = { version = "0.63", optional = true }
+wit-bindgen = { version = "0.64", optional = true }
 
 [features]
 # Each feature generates the guest bindings of one contract version, in the
@@ -34,11 +34,14 @@ v1_11 = ["dep:wit-bindgen"]
 v1_12 = ["dep:wit-bindgen"]
 v1_13 = ["dep:wit-bindgen"]
 v1_14 = ["dep:wit-bindgen"]
+v1_15 = ["dep:wit-bindgen"]
+v1_16 = ["dep:wit-bindgen"]
+v1_17 = ["dep:wit-bindgen"]
 # END versions
 
 [package.metadata.docs.rs]
-features = ["v1_14"]
+features = ["v1_17"]
 
 [dev-dependencies]
 sha2 = "0.11"
-wit-parser = "0.262"
+wit-parser = "0.263"
