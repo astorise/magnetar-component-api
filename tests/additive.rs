@@ -7,7 +7,7 @@
 //! before it reaches a Runtime.
 
 use std::{collections::BTreeMap, fs, path::Path};
-use wit_parser::{Resolve, Type, TypeDefKind, TypeId};
+use wit_parser::{Resolve, Type, TypeDefKind, TypeId, WorldItem, WorldKey};
 
 mod versions;
 
@@ -15,6 +15,7 @@ mod versions;
 struct Package {
     resolve: Resolve,
     interfaces: BTreeMap<String, wit_parser::InterfaceId>,
+    worlds: BTreeMap<String, wit_parser::WorldId>,
 }
 
 fn parse(name: &str, source: &str) -> Package {
@@ -27,9 +28,15 @@ fn parse(name: &str, source: &str) -> Package {
         .iter()
         .map(|(name, id)| (name.clone(), *id))
         .collect();
+    let worlds = resolve.packages[id]
+        .worlds
+        .iter()
+        .map(|(name, id)| (name.clone(), *id))
+        .collect();
     Package {
         resolve,
         interfaces,
+        worlds,
     }
 }
 
@@ -112,6 +119,16 @@ fn members(resolve: &Resolve, id: TypeId) -> (&'static str, Vec<String>) {
     (kind, list)
 }
 
+fn signature(resolve: &Resolve, f: &wit_parser::Function) -> (Vec<String>, Option<String>) {
+    let params = f
+        .params
+        .iter()
+        .map(|p| format!("{}: {}", p.name, render(resolve, &p.ty)))
+        .collect();
+    let result = f.result.as_ref().map(|ty| render(resolve, ty));
+    (params, result)
+}
+
 /// What `next` changes in `previous` other than by adding: one line each.
 fn breaks(previous: &Package, next: &Package) -> Vec<String> {
     let mut found = Vec::new();
@@ -126,15 +143,6 @@ fn breaks(previous: &Package, next: &Package) -> Vec<String> {
             let Some(new_fn) = new.functions.get(function) else {
                 found.push(format!("{name}.{function} is removed"));
                 continue;
-            };
-            let signature = |resolve: &Resolve, f: &wit_parser::Function| {
-                let params: Vec<_> = f
-                    .params
-                    .iter()
-                    .map(|p| format!("{}: {}", p.name, render(resolve, &p.ty)))
-                    .collect();
-                let result = f.result.as_ref().map(|ty| render(resolve, ty));
-                (params, result)
             };
             if signature(&previous.resolve, old_fn) != signature(&next.resolve, new_fn) {
                 found.push(format!("{name}.{function} changes its signature"));
@@ -166,6 +174,26 @@ fn breaks(previous: &Package, next: &Package) -> Vec<String> {
                     "{name}: {ty_name} gains {:?}, and a {old_kind} may not",
                     &new_members[old_members.len()..]
                 ));
+            }
+        }
+    }
+    for (name, old_id) in &previous.worlds {
+        let Some(new_id) = next.worlds.get(name) else {
+            found.push(format!("world {name} is removed"));
+            continue;
+        };
+        let old = &previous.resolve.worlds[*old_id];
+        let new = &next.resolve.worlds[*new_id];
+        for (key, old_item) in &old.exports {
+            let (WorldKey::Name(export), WorldItem::Function(old_fn)) = (key, old_item) else {
+                continue;
+            };
+            let Some(WorldItem::Function(new_fn)) = new.exports.get(key) else {
+                found.push(format!("world {name}.{export} is removed or changes kind"));
+                continue;
+            };
+            if signature(&previous.resolve, old_fn) != signature(&next.resolve, new_fn) {
+                found.push(format!("world {name}.{export} changes its signature"));
             }
         }
     }
@@ -205,6 +233,62 @@ fn additions_are_not_breaks() {
         .replace("@1.0.0", "@1.1.0")
         + "interface extra { new-call: func() -> u32; }";
     assert_eq!(next(&grown), Vec::<String>::new());
+}
+
+#[test]
+fn world_function_exports_may_be_added_but_not_removed_or_changed() {
+    let before = format!("{BASE} world producer {{ export build: func(length: u64) -> string; }}");
+    let after = before.replace("@1.0.0", "@1.1.0");
+    assert!(breaks(&parse("before", &before), &parse("after", &after)).is_empty());
+    let added = after.replace(
+        "export build: func(length: u64) -> string; }",
+        "export build: func(length: u64) -> string; export extra: func(offset: u64) -> string; }",
+    );
+    assert!(breaks(&parse("before", &before), &parse("added", &added)).is_empty());
+    let removed = after.replace("export build: func(length: u64) -> string;", "");
+    assert!(
+        breaks(&parse("before", &before), &parse("removed", &removed))
+            .iter()
+            .any(|message| message.contains("producer.build is removed"))
+    );
+    let changed = after.replace("length: u64", "length: u32");
+    assert!(
+        breaks(&parse("before", &before), &parse("changed", &changed))
+            .iter()
+            .any(|message| message.contains("producer.build changes its signature"))
+    );
+}
+
+#[test]
+fn history_prefill_exports_include_the_absolute_committed_boundary() {
+    let old = load("1.18.0");
+    let current = load("1.19.0");
+    let old_world = &old.resolve.worlds[old.worlds["model-component-graph-producer"]];
+    let world = &current.resolve.worlds[current.worlds["model-component-graph-producer"]];
+    for (name, expected) in [
+        (
+            "build-prefill-graph-with-history",
+            vec!["sequence-length: U64", "cached-token-count: U64"],
+        ),
+        (
+            "build-prefill-graph-segment-with-history",
+            vec![
+                "sequence-length: U64",
+                "cached-token-count: U64",
+                "start-layer: U32",
+                "end-layer: U32",
+            ],
+        ),
+    ] {
+        let key = WorldKey::Name(name.into());
+        assert!(!old_world.exports.contains_key(&key));
+        let Some(WorldItem::Function(function)) = world.exports.get(&key) else {
+            panic!("missing function {name}");
+        };
+        let (params, result) = signature(&current.resolve, function);
+        assert_eq!(params, expected);
+        assert_eq!(result.as_deref(), Some("String"));
+    }
 }
 
 #[test]
