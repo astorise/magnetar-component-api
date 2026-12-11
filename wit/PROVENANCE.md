@@ -31,6 +31,7 @@ Versions 1.0.0 and 1.1.0 are not here: the Runtime serves 1.2.0 and later.
 | 1.17.0 | 2026-12-02 | [Magnetar #272](https://github.com/astorise/Magnetar/pull/272) | Copy-based finite-window KV histories. |
 | 1.18.0 | 2026-12-02 | Defined in this repository | Geodesic Mamba-3/differential-attention hybrid configuration; Runtime implementation remains pending. |
 | 1.19.0 | 2026-12-02 | Proposed in this repository | History-aware full and segmented prefill graph exports; Runtime implementation and end-to-end qualification remain pending. |
+| 1.20.0 | 2026-12-11 | Proposed in this repository | Optional `expert-priors` export: an advisory ranking of (layer, expert) pairs, hottest first, that a Component can serve for a Model Instance; Runtime and Provider consumption remain pending. |
 
 From this repository on, a version is added here first; `SHA256SUMS` records
 its checksum and the files of a recorded version are never edited.

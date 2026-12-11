@@ -12,7 +12,7 @@ Device or a native handle. This repository is what a Component's author
 needs to target the contract, without a checkout of Magnetar:
 
 - `wit/<version>/model-component-graph.wit`: each released version, `1.2.0` to
-  `1.19.0`, immutable once released. `wit/SHA256SUMS` records them and
+  `1.20.0`, immutable once released. `wit/SHA256SUMS` records them and
   `wit/PROVENANCE.md` says where each came from.
 - the Rust guest bindings of each version, behind one cargo feature per
   version (`v1_19` for contract 1.19.0): a Component enables the one it

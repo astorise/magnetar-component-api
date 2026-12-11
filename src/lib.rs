@@ -20,30 +20,31 @@
 // in one crate. A build targets one contract version.
 #[rustfmt::skip]
 #[cfg(any(
-    all(feature = "v1_2", any(feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19")),
-    all(feature = "v1_3", any(feature = "v1_2", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19")),
-    all(feature = "v1_4", any(feature = "v1_2", feature = "v1_3", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19")),
-    all(feature = "v1_5", any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19")),
-    all(feature = "v1_6", any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19")),
-    all(feature = "v1_7", any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19")),
-    all(feature = "v1_8", any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19")),
-    all(feature = "v1_9", any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19")),
-    all(feature = "v1_10", any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19")),
-    all(feature = "v1_11", any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19")),
-    all(feature = "v1_12", any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19")),
-    all(feature = "v1_13", any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19")),
-    all(feature = "v1_14", any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19")),
-    all(feature = "v1_15", any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19")),
-    all(feature = "v1_16", any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_17", feature = "v1_18", feature = "v1_19")),
-    all(feature = "v1_17", any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_18", feature = "v1_19")),
-    all(feature = "v1_18", any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_19")),
-    all(feature = "v1_19", any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18"))
+    all(feature = "v1_2", any(feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19", feature = "v1_20")),
+    all(feature = "v1_3", any(feature = "v1_2", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19", feature = "v1_20")),
+    all(feature = "v1_4", any(feature = "v1_2", feature = "v1_3", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19", feature = "v1_20")),
+    all(feature = "v1_5", any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19", feature = "v1_20")),
+    all(feature = "v1_6", any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19", feature = "v1_20")),
+    all(feature = "v1_7", any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19", feature = "v1_20")),
+    all(feature = "v1_8", any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19", feature = "v1_20")),
+    all(feature = "v1_9", any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19", feature = "v1_20")),
+    all(feature = "v1_10", any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19", feature = "v1_20")),
+    all(feature = "v1_11", any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19", feature = "v1_20")),
+    all(feature = "v1_12", any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19", feature = "v1_20")),
+    all(feature = "v1_13", any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19", feature = "v1_20")),
+    all(feature = "v1_14", any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19", feature = "v1_20")),
+    all(feature = "v1_15", any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19", feature = "v1_20")),
+    all(feature = "v1_16", any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_17", feature = "v1_18", feature = "v1_19", feature = "v1_20")),
+    all(feature = "v1_17", any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_18", feature = "v1_19", feature = "v1_20")),
+    all(feature = "v1_18", any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_19", feature = "v1_20")),
+    all(feature = "v1_19", any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_20")),
+    all(feature = "v1_20", any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19"))
 ))]
 compile_error!("enable exactly one contract-version feature of magnetar-component-api (a build targets one version of the contract)");
 
 /// Guest bindings of contract 1.2.0.
 #[rustfmt::skip]
-#[cfg(all(feature = "v1_2", not(any(feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19"))))]
+#[cfg(all(feature = "v1_2", not(any(feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19", feature = "v1_20"))))]
 pub mod v1_2 {
     wit_bindgen::generate!({
         path: "wit/1.2.0",
@@ -55,7 +56,7 @@ pub mod v1_2 {
 
 /// Guest bindings of contract 1.3.0.
 #[rustfmt::skip]
-#[cfg(all(feature = "v1_3", not(any(feature = "v1_2", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19"))))]
+#[cfg(all(feature = "v1_3", not(any(feature = "v1_2", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19", feature = "v1_20"))))]
 pub mod v1_3 {
     wit_bindgen::generate!({
         path: "wit/1.3.0",
@@ -67,7 +68,7 @@ pub mod v1_3 {
 
 /// Guest bindings of contract 1.4.0.
 #[rustfmt::skip]
-#[cfg(all(feature = "v1_4", not(any(feature = "v1_2", feature = "v1_3", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19"))))]
+#[cfg(all(feature = "v1_4", not(any(feature = "v1_2", feature = "v1_3", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19", feature = "v1_20"))))]
 pub mod v1_4 {
     wit_bindgen::generate!({
         path: "wit/1.4.0",
@@ -79,7 +80,7 @@ pub mod v1_4 {
 
 /// Guest bindings of contract 1.5.0.
 #[rustfmt::skip]
-#[cfg(all(feature = "v1_5", not(any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19"))))]
+#[cfg(all(feature = "v1_5", not(any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19", feature = "v1_20"))))]
 pub mod v1_5 {
     wit_bindgen::generate!({
         path: "wit/1.5.0",
@@ -91,7 +92,7 @@ pub mod v1_5 {
 
 /// Guest bindings of contract 1.6.0.
 #[rustfmt::skip]
-#[cfg(all(feature = "v1_6", not(any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19"))))]
+#[cfg(all(feature = "v1_6", not(any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19", feature = "v1_20"))))]
 pub mod v1_6 {
     wit_bindgen::generate!({
         path: "wit/1.6.0",
@@ -103,7 +104,7 @@ pub mod v1_6 {
 
 /// Guest bindings of contract 1.7.0.
 #[rustfmt::skip]
-#[cfg(all(feature = "v1_7", not(any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19"))))]
+#[cfg(all(feature = "v1_7", not(any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19", feature = "v1_20"))))]
 pub mod v1_7 {
     wit_bindgen::generate!({
         path: "wit/1.7.0",
@@ -115,7 +116,7 @@ pub mod v1_7 {
 
 /// Guest bindings of contract 1.8.0.
 #[rustfmt::skip]
-#[cfg(all(feature = "v1_8", not(any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19"))))]
+#[cfg(all(feature = "v1_8", not(any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19", feature = "v1_20"))))]
 pub mod v1_8 {
     wit_bindgen::generate!({
         path: "wit/1.8.0",
@@ -127,7 +128,7 @@ pub mod v1_8 {
 
 /// Guest bindings of contract 1.9.0.
 #[rustfmt::skip]
-#[cfg(all(feature = "v1_9", not(any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19"))))]
+#[cfg(all(feature = "v1_9", not(any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19", feature = "v1_20"))))]
 pub mod v1_9 {
     wit_bindgen::generate!({
         path: "wit/1.9.0",
@@ -139,7 +140,7 @@ pub mod v1_9 {
 
 /// Guest bindings of contract 1.10.0.
 #[rustfmt::skip]
-#[cfg(all(feature = "v1_10", not(any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19"))))]
+#[cfg(all(feature = "v1_10", not(any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19", feature = "v1_20"))))]
 pub mod v1_10 {
     wit_bindgen::generate!({
         path: "wit/1.10.0",
@@ -151,7 +152,7 @@ pub mod v1_10 {
 
 /// Guest bindings of contract 1.11.0.
 #[rustfmt::skip]
-#[cfg(all(feature = "v1_11", not(any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19"))))]
+#[cfg(all(feature = "v1_11", not(any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19", feature = "v1_20"))))]
 pub mod v1_11 {
     wit_bindgen::generate!({
         path: "wit/1.11.0",
@@ -163,7 +164,7 @@ pub mod v1_11 {
 
 /// Guest bindings of contract 1.12.0.
 #[rustfmt::skip]
-#[cfg(all(feature = "v1_12", not(any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19"))))]
+#[cfg(all(feature = "v1_12", not(any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19", feature = "v1_20"))))]
 pub mod v1_12 {
     wit_bindgen::generate!({
         path: "wit/1.12.0",
@@ -175,7 +176,7 @@ pub mod v1_12 {
 
 /// Guest bindings of contract 1.13.0.
 #[rustfmt::skip]
-#[cfg(all(feature = "v1_13", not(any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19"))))]
+#[cfg(all(feature = "v1_13", not(any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19", feature = "v1_20"))))]
 pub mod v1_13 {
     wit_bindgen::generate!({
         path: "wit/1.13.0",
@@ -187,7 +188,7 @@ pub mod v1_13 {
 
 /// Guest bindings of contract 1.14.0.
 #[rustfmt::skip]
-#[cfg(all(feature = "v1_14", not(any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19"))))]
+#[cfg(all(feature = "v1_14", not(any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19", feature = "v1_20"))))]
 pub mod v1_14 {
     wit_bindgen::generate!({
         path: "wit/1.14.0",
@@ -199,7 +200,7 @@ pub mod v1_14 {
 
 /// Guest bindings of contract 1.15.0.
 #[rustfmt::skip]
-#[cfg(all(feature = "v1_15", not(any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19"))))]
+#[cfg(all(feature = "v1_15", not(any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19", feature = "v1_20"))))]
 pub mod v1_15 {
     wit_bindgen::generate!({
         path: "wit/1.15.0",
@@ -211,7 +212,7 @@ pub mod v1_15 {
 
 /// Guest bindings of contract 1.16.0.
 #[rustfmt::skip]
-#[cfg(all(feature = "v1_16", not(any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_17", feature = "v1_18", feature = "v1_19"))))]
+#[cfg(all(feature = "v1_16", not(any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_17", feature = "v1_18", feature = "v1_19", feature = "v1_20"))))]
 pub mod v1_16 {
     wit_bindgen::generate!({
         path: "wit/1.16.0",
@@ -223,7 +224,7 @@ pub mod v1_16 {
 
 /// Guest bindings of contract 1.17.0.
 #[rustfmt::skip]
-#[cfg(all(feature = "v1_17", not(any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_18", feature = "v1_19"))))]
+#[cfg(all(feature = "v1_17", not(any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_18", feature = "v1_19", feature = "v1_20"))))]
 pub mod v1_17 {
     wit_bindgen::generate!({
         path: "wit/1.17.0",
@@ -235,7 +236,7 @@ pub mod v1_17 {
 
 /// Guest bindings of contract 1.18.0.
 #[rustfmt::skip]
-#[cfg(all(feature = "v1_18", not(any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_19"))))]
+#[cfg(all(feature = "v1_18", not(any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_19", feature = "v1_20"))))]
 pub mod v1_18 {
     wit_bindgen::generate!({
         path: "wit/1.18.0",
@@ -247,12 +248,24 @@ pub mod v1_18 {
 
 /// Guest bindings of contract 1.19.0.
 #[rustfmt::skip]
-#[cfg(all(feature = "v1_19", not(any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18"))))]
+#[cfg(all(feature = "v1_19", not(any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_20"))))]
 pub mod v1_19 {
     wit_bindgen::generate!({
         path: "wit/1.19.0",
         world: "model-component-graph-producer",
         pub_export_macro: true,
         default_bindings_module: "magnetar_component_api::v1_19",
+    });
+}
+
+/// Guest bindings of contract 1.20.0.
+#[rustfmt::skip]
+#[cfg(all(feature = "v1_20", not(any(feature = "v1_2", feature = "v1_3", feature = "v1_4", feature = "v1_5", feature = "v1_6", feature = "v1_7", feature = "v1_8", feature = "v1_9", feature = "v1_10", feature = "v1_11", feature = "v1_12", feature = "v1_13", feature = "v1_14", feature = "v1_15", feature = "v1_16", feature = "v1_17", feature = "v1_18", feature = "v1_19"))))]
+pub mod v1_20 {
+    wit_bindgen::generate!({
+        path: "wit/1.20.0",
+        world: "model-component-graph-producer",
+        pub_export_macro: true,
+        default_bindings_module: "magnetar_component_api::v1_20",
     });
 }
