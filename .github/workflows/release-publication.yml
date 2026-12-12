@@ -1,0 +1,102 @@
+name: Release Publication
+
+# Publishes `magnetar-component-api` to crates.io.
+#
+# `dry-run-publish` needs no credential. It runs on a `v*` tag, on a manual
+# dispatch, and on a pull request that touches the manifest, the lockfile or this
+# file, so a change to what is packaged is checked before it is merged.
+# `real-publish` only runs on a manual `workflow_dispatch` (never off a tag
+# push), only from a `vX.Y.Z` tag, and fails closed with an explicit message when
+# `CARGO_REGISTRY_TOKEN` is not configured, as the Components' own
+# `release-publication.yml` does.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - Cargo.toml
+      - Cargo.lock
+      - .github/workflows/release-publication.yml
+
+concurrency:
+  group: release-publication-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  TOOLCHAIN: "1.100.0"
+
+jobs:
+  dry-run-publish:
+    name: release-publication / dry-run publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Install the pinned Rust toolchain
+        run: rustup toolchain install "$TOOLCHAIN" --profile minimal
+      - name: Cache Cargo data
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      - name: Check tag matches the crate version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          version="$(cargo "+$TOOLCHAIN" metadata --locked --no-deps --format-version=1 | jq -r '.packages[0].version')"
+          if [ "${GITHUB_REF_NAME}" != "v$version" ]; then
+            echo "::error::tag ${GITHUB_REF_NAME} does not match magnetar-component-api version $version (expected v$version)" >&2
+            exit 1
+          fi
+      - name: Package the crate
+        run: cargo "+$TOOLCHAIN" package --locked
+      - name: Every contract version builds from the packaged crate
+        run: |
+          version="$(cargo "+$TOOLCHAIN" metadata --locked --no-deps --format-version=1 | jq -r '.packages[0].version')"
+          unpacked="$RUNNER_TEMP/unpacked"
+          rm -rf "$unpacked" && mkdir -p "$unpacked"
+          tar xzf "target/package/magnetar-component-api-$version.crate" -C "$unpacked"
+          cd "$unpacked/magnetar-component-api-$version"
+          features="$(grep -oE '^v1_[0-9]+' Cargo.toml | sort -t_ -k2 -n -u)"
+          count=0
+          for feature in $features; do
+            cargo "+$TOOLCHAIN" check --locked --quiet --features "$feature"
+            count=$((count + 1))
+          done
+          echo "$count contract versions build from the packaged crate"
+          newest="$(printf '%s\n' $features | tail -n 1)"
+          cargo "+$TOOLCHAIN" test --locked --features "$newest"
+      - name: cargo publish --dry-run (no credential required)
+        run: cargo "+$TOOLCHAIN" publish --locked --dry-run
+
+  real-publish:
+    name: release-publication / cargo publish (real)
+    runs-on: ubuntu-latest
+    needs: [dry-run-publish]
+    if: github.event_name == 'workflow_dispatch'
+    environment: release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Install the pinned Rust toolchain
+        run: rustup toolchain install "$TOOLCHAIN" --profile minimal
+      - name: Cache Cargo data
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      - name: Only a version tag is published
+        run: |
+          version="$(cargo "+$TOOLCHAIN" metadata --locked --no-deps --format-version=1 | jq -r '.packages[0].version')"
+          if [ "${GITHUB_REF_TYPE}" != "tag" ] || [ "${GITHUB_REF_NAME}" != "v$version" ]; then
+            echo "::error::a published version never changes, so it is published from the tag v$version only; this run is on ${GITHUB_REF_TYPE} ${GITHUB_REF_NAME}." >&2
+            exit 1
+          fi
+      - name: Check crates.io token is configured
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+        run: |
+          if [ -z "$CARGO_REGISTRY_TOKEN" ]; then
+            echo "::error::CARGO_REGISTRY_TOKEN is not configured as a repository secret (Settings > Secrets and variables > Actions)." >&2
+            exit 1
+          fi
+      - name: cargo publish (real)
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+        run: cargo "+$TOOLCHAIN" publish --locked

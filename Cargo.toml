@@ -11,7 +11,19 @@ readme = "README.md"
 keywords = ["ai", "inference", "magnetar"]
 categories = ["science", "wasm"]
 rust-version = "1.98"
-exclude = ["/.github"]
+# The package carries the contract, the bindings and the checks that test them
+# (tests/ and scripts/sync.py). It leaves out the repository's own workflow files,
+# the OpenSpec change records and the assistants' configuration directories.
+exclude = [
+    "/.github",
+    "/.agent",
+    "/.claude",
+    "/.codex",
+    "/.gemini",
+    "/.opencode",
+    "/openspec",
+    "/renovate.json",
+]
 
 [dependencies]
 wit-bindgen = { version = "0.64", optional = true }
