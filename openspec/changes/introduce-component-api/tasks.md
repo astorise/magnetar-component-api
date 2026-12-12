@@ -21,6 +21,6 @@
 
 ## 4. Towards publication
 
-- [ ] 4.1 Publish `magnetar-component-api` to crates.io once the Components have moved, and move them to a version.
+- [ ] 4.1 Publish `magnetar-component-api` to crates.io once the Components have moved, and move them to a version. Prepared: the package carries only the contract, the bindings and their tests; `release-publication.yml` checks every feature from the packaged crate and ends in `cargo publish --dry-run`; the real publication is a manual run on a `vX.Y.Z` tag with the `release` environment and `CARGO_REGISTRY_TOKEN`. Not done: the publication itself (the maintainer's credential) and the Components' move to a version.
 - [ ] 4.2 A `cargo generate` template for a new Component, from `examples/minimal-component`.
 - [ ] 4.3 Typed operator constructors in the SDK, once the operator catalog is readable outside the core (follow-up of `introduce-component-sdk`).

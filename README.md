@@ -28,9 +28,11 @@ the graph description and testing helpers a Component builds on are in
 
 ## Using it
 
-While the crate is in development, a Component names it as a git dependency
-pinned by commit (never a branch or a tag, which move); its `Cargo.lock`
-records the commit, and the crate is published once it is stable.
+Until its first publication, a Component names the crate as a git dependency
+pinned by commit (never a branch or a tag, which move); its `Cargo.lock` records
+the commit. Give the dependency a `version` next to the pin: it is the
+requirement the registry will resolve once the crate is published, and
+`cargo deny`'s `wildcards` policy refuses a git dependency without one.
 
 ```toml
 [dependencies]
@@ -87,6 +89,33 @@ Runtimes.
    cargo feature and the bindings module. `--check` changes nothing and fails
    if a file is out of date.
 3. `cargo test --features v<MAJOR>_<MINOR>`; CI runs every version.
+
+## Publishing the crate
+
+The crate is published to crates.io as `magnetar-component-api`. A published
+version never changes (it can only be yanked), so a release is a decision:
+
+- **Version line.** The crate stays in `0.1.x` while it is in development. A new
+  contract version only adds a cargo feature, so it is a patch (`0.1.1`, `0.1.2`,
+  and so on): a Component that requires `0.1` takes it without a change. A change
+  that could break a Component that builds today (a removed or renamed feature, a
+  different generated binding for a released version) is a new minor, `0.2.0`.
+- **What is checked.** `.github/workflows/release-publication.yml` runs on a
+  `v*` tag, on a manual dispatch and on a pull request that touches the manifest,
+  the lockfile or the workflow. It packages the crate with the locked
+  dependencies, checks that every contract version's feature builds from the
+  *packaged* crate (not from the repository), runs the tests there with the
+  newest feature, and ends with `cargo publish --locked --dry-run`. A tag must
+  equal `v` plus the crate's version.
+- **How to publish.** (1) A pull request sets `version` in `Cargo.toml` and
+  `Cargo.lock`; CI runs the dry run on it. (2) After the merge, tag `vX.Y.Z` on
+  `main`. (3) Run `Release Publication` by hand on that tag: its second job needs
+  the `release` environment and the `CARGO_REGISTRY_TOKEN` secret, refuses to run
+  from anything but a `vX.Y.Z` tag, and stops with a message when the secret is
+  missing. Nothing publishes on a tag push alone.
+- **After the first publication,** a Component replaces the pin with the version
+  (`magnetar-component-api = { version = "0.1", features = ["v1_20"] }`) and can
+  be published itself.
 
 ## Measured
 
