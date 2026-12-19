@@ -20,7 +20,7 @@ jobs:
           rustup toolchain install 1.100.0 --profile minimal --component rustfmt --component clippy
           rustup target add wasm32-wasip2 --toolchain 1.100.0
       - name: Install wasm-tools
-        uses: taiki-e/install-action@6b5cc44eff6446d35fb2d85900158d905a68745c # wasm-tools
+        uses: taiki-e/install-action@49a1f663e3f540ef8bd63b8ebede760162738b96 # wasm-tools
       - name: The crate is in step with wit/
         run: python3 scripts/sync.py --check
       - name: Every version parses as WIT
