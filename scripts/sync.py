@@ -74,8 +74,16 @@ def manifest(all_versions, text):
     )
 
 
+def has_encoder_world(version):
+    return any(
+        line.strip().startswith("world encoder-component-graph-producer")
+        for line in (WIT / version / FILE).read_text().splitlines()
+    )
+
+
 def library(all_versions):
     names = [feature(v) for v in all_versions]
+    without_encoder = [feature(v) for v in all_versions if not has_encoder_world(v)]
     out = (ROOT / "scripts" / "lib.header.rs").read_text()
     clash = ",\n    ".join(
         f'all(feature = "{n}", any({", ".join(f"feature = {chr(34)}{o}{chr(34)}" for o in names if o != n)}))'
@@ -88,8 +96,29 @@ def library(all_versions):
         f"#[rustfmt::skip]\n#[cfg(any(\n    {clash}\n))]\n"
         'compile_error!("enable exactly one contract-version feature of magnetar-component-api (a build targets one version of the contract)");\n'
     )
+    if without_encoder:
+        missing = ", ".join(f'feature = "{n}"' for n in without_encoder)
+        out += (
+            "\n// The `encoder-component-graph-producer` world was added in contract 1.12.0.\n"
+            f'#[rustfmt::skip]\n#[cfg(all(feature = "encoder", any({missing})))]\n'
+            'compile_error!("encoder-component-graph-producer was added in contract 1.12.0; enable v1_12 or later");\n'
+        )
     for v, n in zip(all_versions, names):
         others = ", ".join(f'feature = "{o}"' for o in names if o != n)
+        encoder_mod = ""
+        if has_encoder_world(v):
+            encoder_mod = f'''
+    /// Guest bindings of the `encoder-component-graph-producer` world of contract {v}.
+    #[cfg(feature = "encoder")]
+    pub mod encoder {{
+        wit_bindgen::generate!({{
+            path: "wit/{v}",
+            world: "encoder-component-graph-producer",
+            pub_export_macro: true,
+            default_bindings_module: "magnetar_component_api::{n}::encoder",
+        }});
+    }}
+'''
         out += f'''
 /// Guest bindings of contract {v}.
 #[rustfmt::skip]
@@ -101,7 +130,7 @@ pub mod {n} {{
         pub_export_macro: true,
         default_bindings_module: "magnetar_component_api::{n}",
     }});
-}}
+{encoder_mod}}}
 '''
     return out
 

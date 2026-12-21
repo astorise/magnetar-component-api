@@ -54,6 +54,11 @@ jobs:
             cargo +1.100.0 clippy --locked --all-targets --features "$feature" -- -D warnings
             cargo +1.100.0 test --locked --features "$feature"
             cargo +1.100.0 build --locked --features "$feature" --target wasm32-wasip2
+            if grep -q '^world encoder-component-graph-producer' "wit/$dir/model-component-graph.wit"; then
+              cargo +1.100.0 clippy --locked --all-targets --features "$feature,encoder" -- -D warnings
+              cargo +1.100.0 test --locked --features "$feature,encoder"
+              cargo +1.100.0 build --locked --features "$feature,encoder" --target wasm32-wasip2
+            fi
             echo "::endgroup::"
           done
       - name: Two versions together are refused
@@ -62,6 +67,12 @@ jobs:
             echo "two contract versions built together"; exit 1
           fi
           grep -q "enable exactly one contract-version feature" /tmp/two.log
+      - name: Encoder feature before 1.12.0 is refused
+        run: |
+          if cargo +1.100.0 build --locked --features v1_11,encoder 2> /tmp/enc.log; then
+            echo "encoder feature built against 1.11.0"; exit 1
+          fi
+          grep -q "encoder-component-graph-producer was added in contract 1.12.0" /tmp/enc.log
       - name: Documentation
         env:
           RUSTDOCFLAGS: -D warnings

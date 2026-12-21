@@ -72,5 +72,16 @@ fn each_released_version_has_its_feature_and_its_bindings() {
             library.contains(&format!("path: \"wit/{version}\"")),
             "module `{feature}` does not read wit/{version}"
         );
+        if wit_of(&version).lines().any(|line| {
+            line.trim()
+                .starts_with("world encoder-component-graph-producer")
+        }) {
+            assert!(
+                library.contains(&format!(
+                    "default_bindings_module: \"magnetar_component_api::{feature}::encoder\""
+                )),
+                "module `{feature}` does not expose encoder bindings"
+            );
+        }
     }
 }
