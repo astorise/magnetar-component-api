@@ -292,6 +292,26 @@ fn history_prefill_exports_include_the_absolute_committed_boundary() {
 }
 
 #[test]
+fn extend_graph_export_takes_the_cached_count_then_the_length() {
+    let old = load("1.20.0");
+    let current = load("1.21.0");
+    let old_world = &old.resolve.worlds[old.worlds["model-component-graph-producer"]];
+    let world = &current.resolve.worlds[current.worlds["model-component-graph-producer"]];
+    let key = WorldKey::Name("build-extend-graph".into());
+    assert!(!old_world.exports.contains_key(&key));
+    let Some(WorldItem::Function(function)) = world.exports.get(&key) else {
+        panic!("missing function build-extend-graph");
+    };
+    let (params, result) = signature(&current.resolve, function);
+    // Unlike the history-prefill exports, the cached count comes first.
+    assert_eq!(
+        params,
+        vec!["cached-token-count: U64", "sequence-length: U64"]
+    );
+    assert_eq!(result.as_deref(), Some("String"));
+}
+
+#[test]
 fn removals_and_changes_are_breaks() {
     let cases = [
         (
