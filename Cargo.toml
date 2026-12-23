@@ -52,6 +52,7 @@ v1_17 = ["dep:wit-bindgen"]
 v1_18 = ["dep:wit-bindgen"]
 v1_19 = ["dep:wit-bindgen"]
 v1_20 = ["dep:wit-bindgen"]
+v1_21 = ["dep:wit-bindgen"]
 # END versions
 # Also generate `encoder-component-graph-producer` guest bindings under
 # `v<MAJOR>_<MINOR>::encoder` for contract versions that define it (1.12.0+).
